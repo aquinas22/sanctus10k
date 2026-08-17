@@ -1,0 +1,1 @@
+'builtin' 'source' "${SANCTUS10K_INSTALLATION_DIR:-${${(%):-%x}:A:h}}/sanctus10k.zsh-theme"

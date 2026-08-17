@@ -1,4 +1,53 @@
-# Powerlevel10k
+# Sanctus10k
+
+Sanctus10k is a 1962 Roman liturgical-calendar extension for Powerlevel10k. It
+keeps Powerlevel10k's established themes and renderer, adds a liturgically
+colored Chi Rho prompt pointer, and shows the traditional feast of the day.
+
+## Sanctus10k quick start
+
+```zsh
+source /home/noah/sanctus10k/sanctus10k.zsh-theme
+s10k configure
+```
+
+For an existing Powerlevel10k installation, preview and run the migration-aware
+installer:
+
+```zsh
+./install.sh --dry-run
+./install.sh
+exec zsh
+s10k configure
+```
+
+The installer stores timestamped copies of `.zshrc`, `.p10k.zsh`, and
+`.sanctus10k.zsh` under `~/.sanctus10k-backups/` before making changes.
+
+To return to the settings from immediately before installation:
+
+```zsh
+./revert.sh --dry-run
+./revert.sh
+exec zsh
+```
+
+The revert also saves the files it replaces in a `pre-revert-*` directory, so
+reverting is itself recoverable. Use `./revert.sh --list` to see older backups.
+
+The new entry point writes `~/.sanctus10k.zsh` by default. Existing `.p10k.zsh`
+configurations remain usable by setting `POWERLEVEL9K_CONFIG_FILE` before the
+theme is sourced.
+
+### 1962 Ordo skin
+
+The wizard can install a liturgical skin whose prompt pointer is the
+Chi Rho (`☧`) in the liturgical color of the day's Mass. A right-prompt segment
+shows only the saint or feast name from the Vetus Ordo calendar. Calendar data
+is calculated locally with Joe Antognini's MIT-licensed
+[Tridentine Calendar](https://github.com/joe-antognini/tridentine_calendar) and
+cached under `${XDG_CACHE_HOME:-~/.cache}/sanctus10k`; refreshes run in the
+background, so prompt rendering never performs a network request.
 [![Gitter](https://badges.gitter.im/powerlevel10k/community.svg)](
   https://gitter.im/powerlevel10k/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
